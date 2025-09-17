@@ -73,12 +73,27 @@ WSGI_APPLICATION = 'core.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+#postgresql://postgres:cFQOCCHWWKUOrdMfdCyfLyCWpoAOxlBC@shuttle.proxy.rlwy.net:33918/railway
+
+
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME':'railway',
+        'USER': 'postgres',
+        'PASSWORD': 'cFQOCCHWWKUOrdMfdCyfLyCWpoAOxlBC',
+        'HOST': 'shuttle.proxy.rlwy.net',
+        'PORT': '33918',
     }
 }
+
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#     }
+# }
 
 
 # Password validation

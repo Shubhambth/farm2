@@ -13,6 +13,8 @@ idna==3.10
 multidict==6.6.4
 nest-asyncio==1.6.0
 propcache==0.3.2
+psycopg==3.2.10
+psycopg2-binary==2.9.10
 pycryptodome==3.23.0
 requests==2.32.5
 sqlparse==0.5.3
