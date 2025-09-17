@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Krishi Sakhi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.6"></script>
+</head>
+<body class="bg-green-50 flex items-center justify-center h-screen">
+
+  <div class="w-full max-w-2xl bg-white shadow-lg rounded-2xl flex flex-col h-[90vh]">
+    <!-- Header -->
+    <div class="bg-green-600 text-white p-4 rounded-t-2xl font-bold text-lg">
+      Krishi Sakhi 🌱
+    </div>
+
+    <!-- Chat Box -->
+    <div id="chat-box" class="flex-1 p-4 overflow-y-auto space-y-3">
+      {% include "message.html" with chat_history=chat_history %}
+    </div>
+
+    <!-- Input Form -->
+    <form hx-post="{% url 'chat_message' %}" 
+          hx-target="#chat-box" 
+          hx-swap="beforeend" 
+          class="flex border-t p-3">
+      {% csrf_token %}
+      <input name="message" type="text" 
+             class="flex-1 border rounded-xl px-3 py-2 mr-2 focus:outline-none"
+             placeholder="Ask about farming..." required>
+      <button type="submit" 
+              class="bg-green-600 text-white px-4 py-2 rounded-xl">
+        Send
+      </button>
+    </form>
+  </div>
+
+</body>
+</html>

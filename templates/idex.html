@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Sakhi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.6"></script>
+    <style>
+        .chat-bubble-left {
+            border-radius: 18px 18px 18px 4px;
+        }
+
+        .chat-bubble-right {
+            border-radius: 18px 18px 4px 18px;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 h-screen flex flex-col">
+
+    <!-- Header -->
+    <div class="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between shadow-sm">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+                <span class="text-white font-semibold text-lg">🌱</span>
+            </div>
+            <h1 class="text-xl font-semibold text-gray-800">Krishi Sakhi</h1>
+        </div>
+        <div class="flex items-center space-x-2">
+            
+            
+        </div>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="flex-1 flex flex-col max-w-4xl mx-auto w-full px-4 py-6">
+
+        <!-- Chat Messages -->
+        <div id="chat-box" class="flex-1 space-y-6 overflow-y-auto scrollbar-hide mb-6">
+
+            <!-- Bot Welcome Message -->
+            <div class="flex items-start space-x-3">
+                <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center flex-shrink-0">
+                    <span class="text-white text-sm">🌱</span>
+                </div>
+                <div class="flex flex-col max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg">
+                    <div class="text-sm text-gray-600 mb-1">Krishi Sakhi</div>
+                    <div class="bg-gray-100 text-gray-800 px-4 py-3 chat-bubble-left">
+                        <p class="text-sm leading-relaxed">Namaste! How can I assist you with your farm today?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Message Example -->
+
+
+            <!-- Bot Response with Cards -->
+            
+
+            <!-- Dynamic messages will be inserted here -->
+            {% include "message.html" with chat_history=chat_history %}
+        </div>
+
+        <!-- Input Form -->
+        <div class="bg-white rounded-full shadow-lg border border-gray-200 p-2">
+            <form hx-post="{% url 'chat_message' %}" hx-target="#chat-box" hx-swap="beforeend"
+                class="flex items-center space-x-2">
+                {% csrf_token %}
+                <input name="message" type="text"
+                    class="flex-1 bg-transparent px-4 py-2 text-sm focus:outline-none placeholder-gray-500"
+                    placeholder="Ask Krishi Sakhi..." required>
+
+                
+                
+
+                <!-- Send Button -->
+                <button type="submit"
+                    class="bg-green-600 hover:bg-green-700 text-white p-2 rounded-full transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Auto-scroll to bottom when new messages are added
+        const chatBox = document.getElementById('chat-box');
+        const observer = new MutationObserver(() => {
+            chatBox.scrollTop = chatBox.scrollHeight;
+        });
+        observer.observe(chatBox, { childList: true });
+
+        // Clear input after form submission
+        document.querySelector('form').addEventListener('htmx:afterRequest', function (e) {
+            if (e.detail.successful) {
+                e.target.querySelector('input[name="message"]').value = '';
+            }
+        });
+    </script>
+
+</body>
+
+</html>
